@@ -37,3 +37,13 @@ packageExtensions:
 # satisfies every peer in this tree (^4, ^4.0.0, ^4.6.7).
 overrides:
   "zod@<4.6.6": 4.6.7
+  # Patched releases that the parents' ranges do not reach (Dependabot alerts of
+  # December 2026). Remove a line once its parent allows the patched version.
+  # svgo 4.1.0 (latest, via astro) asks for css-select ^6 and css-what ^7; css-select 7
+  # is also what moves it off domutils 3.
+  "svgo>css-select": 7.0.0
+  "css-what@<8.1.0": 8.1.0
+  # @emdash-cms/gutenberg-to-portable-text asks for parse5 ^7.2.1, 1.8.0 (latest) included.
+  "parse5@<8.1.1": 8.1.1
+  # miniflare (wrangler, @cloudflare/vite-plugin) pins ws exactly.
+  "ws@>=8.0.0 <8.23.0": 8.23.4
