@@ -18,6 +18,10 @@ describe("bench 02 card", () => {
 		expect(card).toMatch(/Word for Windows/);
 		expect(card).toMatch(/Word for Mac/);
 	});
+	it("prints the scores of the versions added on 23 December", () => {
+		// ITT means of results/edition_2612/report.json (neurotic_docx_bench #229), new and old lane.
+		for (const score of ["78.52", "70.46", "70.58", "49.79", "59.05", "56.17"]) expect(card).toContain(score);
+	});
 	it("opens outside links without handing over the opener", () => {
 		for (const m of card.matchAll(/<a [^>]*href="https:[^"]*"[^>]*>/g)) {
 			expect(m[0]).toContain('rel="noopener"');
