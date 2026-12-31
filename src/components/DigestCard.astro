@@ -11,6 +11,6 @@ const { card } = Astro.props;
 	<p class="ttl">/ The law behind this</p>
 	<p class="line">{card.line}</p>
 	<ul>
-		{card.links.map((l) => <li><a href={l.href} rel="noopener" target="_blank">{l.label}<span aria-hidden="true">&nbsp;→</span></a></li>)}
+		{card.links.map((l) => <li><a href={l.href} rel="noopener" target="_blank">{l.label}<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true">&nbsp;→</span></a></li>)}
 	</ul>
 </aside>
