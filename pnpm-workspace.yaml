@@ -48,4 +48,4 @@ overrides:
   # miniflare (wrangler, @cloudflare/vite-plugin) pins ws exactly.
   "ws@>=8.0.0 <8.23.2": 8.23.4
   # htmlparser2 (via emdash 1.8.0) asks for domutils ^4.0.0 or lower.
-  "domutils@<4.1.0": 4.1.0
+  "domutils@<4.1.0": 4.1.2
