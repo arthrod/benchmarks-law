@@ -1,7 +1,9 @@
 ---
 import { getEmDashEntry } from "emdash";
+import DigestCard from "../../components/DigestCard.astro";
 import Site from "../../layouts/Site.astro";
 import { type ReportData, listReports, sourceHref } from "../../lib/cms";
+import { digestCard, splitAfterFirstSection } from "../../lib/digestLinks";
 import { RENAMED_SLUGS, renderMarkdown, wordCount } from "../../lib/reports";
 import { switcherGroups } from "../../lib/switcher";
 
@@ -14,6 +16,8 @@ Astro.cache.set(cacheHint);
 
 const d = entry.data as unknown as ReportData;
 const { html, toc } = renderMarkdown(d.body ?? "");
+const card = digestCard(slug!);
+const [first, rest] = card ? splitAfterFirstSection(html) : [html, ""];
 const words = wordCount(d.body ?? "");
 const minutes = Math.max(1, Math.round(words / 230));
 // The .docx is built live from the Markdown on click (src/scripts/docx-download.ts).
@@ -92,7 +96,11 @@ const groups = switcherGroups(rows, slug!);
 					</aside>
 				)
 			}
-			<article class="prose" set:html={html} style={toc.length === 0 ? "grid-column:1 / -1" : undefined} />
+			<article class="prose" style={toc.length === 0 ? "grid-column:1 / -1" : undefined}>
+				<Fragment set:html={first} />
+				{card && <DigestCard card={card} />}
+				<Fragment set:html={rest} />
+			</article>
 		</div>
 
 		<nav class="p-nav lr-foot" aria-label="More reports">
