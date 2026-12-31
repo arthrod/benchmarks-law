@@ -11,7 +11,7 @@ Two benches are published:
 | **01 · Editors trial** | [`/editors-trial/`](https://benchmarks.law/editors-trial/) | 16 DOCX editors (15 open source, plus Apryse WebViewer), plus LibreOffice as a baseline. Each editor's own code imports and exports one adversarial document, and the result is scored construct by construct and opened in Word. Ten hostile packages are opened in a sandbox. The reports are the main report, A, A2, B, C, D, D1, D2, E and E2 and the rendering and openability note, plus the vendor notes (one section per tool) and the field page that scores each tool. |
 | **02 · neurotic_docx_bench** | [`/neurotic-docx-bench/`](https://benchmarks.law/neurotic-docx-bench/) | DOCX → PDF and redlines, page by page against Word (pixel, ink overlap, drift-tolerant SSIM, text boundaries), plus a speed run on 10,000 inputs. |
 
-The reports are written in [arthrod/editors_trial](https://github.com/arthrod/editors_trial); this repository only publishes them. Links to its files use the tag or commit in `src/data/release.json` (`trialRef`).
+The reports are written in [arthrod/editors_trial](https://github.com/arthrod/editors_trial); this repository only publishes them. Links from the reports to its files use the tag or commit in `src/data/release.json` (`trialRef`).
 
 ## For agents
 
