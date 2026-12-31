@@ -149,8 +149,18 @@
 .prose figure figcaption{border-top:1px solid var(--ink)}
 .prose figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 14px;line-height:1.5}
 
+/* The digest.law card, after a report's first section (src/lib/digestLinks.ts). */
+.prose .digest-card{border:1px solid var(--ink);background:#fff;padding:20px 22px;margin:2em 0}
+.digest-card .ttl{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.digest-card .line{font-size:16px;line-height:1.5;color:var(--ink);margin-bottom:14px;text-wrap:pretty}
+.prose .digest-card ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.prose .digest-card li{margin:0}
+.prose .digest-card li::marker{content:""}
+.prose .digest-card a{display:inline-block;font-size:14px;line-height:1.35;font-weight:600;text-decoration:none;border:1px solid var(--ink);padding:9px 12px;transition:background .15s ease}
+.digest-card .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prose .digest-card a:hover{background:var(--mark)}
 .lr-foot{margin-top:56px}
-.prose hr:has(+ h2){display:none}
+.prose hr:has(+ h2),.prose hr:has(+ .digest-card){display:none}
 
 /* ---------- the field (vendors) ---------- */
 .axes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--faint);border:1px solid var(--faint);margin-bottom:28px}
