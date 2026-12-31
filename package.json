@@ -24,25 +24,25 @@
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^14.4.6",
-		"@astrojs/react": "^7.1.4",
-		"@emdash-cms/cloudflare": "^1.4.0",
+		"@astrojs/react": "^7.1.11",
+		"@emdash-cms/cloudflare": "^1.8.0",
 		"@jandira-tech/bench-viewer": "github:jandira-tech/neurotic_docx_bench#dae6af82ae6973971ed50a180d5a63f6fe0aea7d&path:packages/bench-viewer",
-		"astro": "^7.4.7",
-		"emdash": "^1.4.0",
+		"astro": "^7.5.5",
+		"emdash": "^1.8.0",
 		"github-slugger": "^2.0.0",
-		"jubarte-wasm": "0.17.0",
-		"lenis": "^1.3.27",
-		"marked": "^18.1.3",
+		"jubarte-wasm": "0.21.0",
+		"lenis": "^1.3.32",
+		"marked": "^18.4.5",
 		"react": "19.3.1",
 		"react-dom": "19.3.1"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@cloudflare/workers-types": "^5.20261104.1",
+		"@cloudflare/workers-types": "^5.20261227.1",
 		"fflate": "0.8.3",
 		"tsx": "^4.23.15",
 		"typescript": "^6.0.3",
-		"vitest": "^5.1.0",
-		"wrangler": "^4.158.0"
+		"vitest": "^5.1.2",
+		"wrangler": "^4.177.0"
 	}
 }

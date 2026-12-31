@@ -17,7 +17,7 @@ minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - emdash
   - "@emdash-cms/*"
-  # the owner's own package; 0.17.0 pinned exactly (benchmarks-law#56)
+  # the owner's own package, pinned exactly (benchmarks-law#56)
   - jubarte-wasm
 blockExoticSubdeps: true
 
@@ -46,4 +46,6 @@ overrides:
   # @emdash-cms/gutenberg-to-portable-text asks for parse5 ^7.2.1, 1.8.0 (latest) included.
   "parse5@<8.1.1": 8.1.1
   # miniflare (wrangler, @cloudflare/vite-plugin) pins ws exactly.
-  "ws@>=8.0.0 <8.23.0": 8.23.4
+  "ws@>=8.0.0 <8.23.2": 8.23.4
+  # htmlparser2 (via emdash 1.8.0) asks for domutils ^4.0.0 or lower.
+  "domutils@<4.1.0": 4.1.0

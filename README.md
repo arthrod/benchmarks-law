@@ -11,7 +11,7 @@ Two benches are published:
 | **01 · Editors trial** | [`/editors-trial/`](https://benchmarks.law/editors-trial/) | 16 DOCX editors (15 open source, plus Apryse WebViewer), plus LibreOffice as a baseline. Each editor's own code imports and exports one adversarial document, and the result is scored construct by construct and opened in Word. Ten hostile packages are opened in a sandbox. The reports are the main report, A, A2, B, C, D, D1, D2, E and E2 and the rendering and openability note, plus the vendor notes (one section per tool) and the field page that scores each tool. |
 | **02 · neurotic_docx_bench** | [`/neurotic-docx-bench/`](https://benchmarks.law/neurotic-docx-bench/) | DOCX → PDF and redlines, page by page against Word (pixel, ink overlap, drift-tolerant SSIM, text boundaries), plus a speed run on 10,000 inputs. |
 
-The reports are written in [arthrod/editors_trial](https://github.com/arthrod/editors_trial) (branch `benchmark-fairness-reports`); this repository only publishes them.
+The reports are written in [arthrod/editors_trial](https://github.com/arthrod/editors_trial); this repository only publishes them. Links to its files use the tag or commit in `src/data/release.json` (`trialRef`).
 
 ## For agents
 
@@ -56,7 +56,7 @@ The endpoint allows 60 requests per 60 seconds per client IP, the same cap as Li
 Reports are edited in editors_trial, never here. To publish:
 
 ```bash
-export REPORTS_ROOT=/path/to/editors_trial      # default ../../editors_trial; every command stops if it is missing
+export REPORTS_ROOT=/path/to/editors_trial      # default .bench/editors_trial (from `bench fetch`); assets and content need a full checkout
 export EMDASH_TOKEN=…                           # personal access token with content:write
 pnpm sync:assets     # figures and the .docx download (styles for the live .docx builder) → public/
 pnpm sync:content    # upsert every report; pins source links to the trial tag or commit (src/data/release.json)
