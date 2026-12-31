@@ -1,0 +1,16 @@
+---
+import type { DigestCard } from "../lib/digestLinks";
+
+interface Props {
+	card: DigestCard;
+}
+const { card } = Astro.props;
+---
+
+<aside class="digest-card" aria-label="Related law on digest.law">
+	<p class="ttl">/ The law behind this</p>
+	<p class="line">{card.line}</p>
+	<ul>
+		{card.links.map((l) => <li><a href={l.href} rel="noopener" target="_blank">{l.label}<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true">&nbsp;→</span></a></li>)}
+	</ul>
+</aside>
