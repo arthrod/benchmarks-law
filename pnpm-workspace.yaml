@@ -17,7 +17,7 @@ minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - emdash
   - "@emdash-cms/*"
-  # the owner's own package; 0.17.0 pinned exactly (benchmarks-law#56)
+  # the owner's own package, pinned exactly (benchmarks-law#56)
   - jubarte-wasm
 blockExoticSubdeps: true
 
@@ -31,8 +31,8 @@ packageExtensions:
     dependencies:
       "@emnapi/runtime": 1.11.3
 
-# emdash@1.4.0 (latest) and the @emdash-cms packages it pulls depend on
-# zod@4.5.4 exactly. That release is GHSA-mrhx-c7xc-m3w5 (patched in 4.6.6).
+# emdash@1.4.0 and the @emdash-cms packages it pulls depended on zod@4.5.4
+# exactly (1.8.0 asks for 4.6.7). 4.5.4 is GHSA-mrhx-c7xc-m3w5 (patched in 4.6.6).
 # Dependabot stops at the exact pin. Astro already resolves 4.6.7, which
 # satisfies every peer in this tree (^4, ^4.0.0, ^4.6.7).
 overrides:
@@ -46,4 +46,6 @@ overrides:
   # @emdash-cms/gutenberg-to-portable-text asks for parse5 ^7.2.1, 1.8.0 (latest) included.
   "parse5@<8.1.1": 8.1.1
   # miniflare (wrangler, @cloudflare/vite-plugin) pins ws exactly.
-  "ws@>=8.0.0 <8.23.0": 8.23.4
+  "ws@>=8.0.0 <8.23.2": 8.23.4
+  # htmlparser2 (via emdash 1.8.0) asks for domutils ^4.0.0 or lower.
+  "domutils@<4.1.0": 4.1.0
