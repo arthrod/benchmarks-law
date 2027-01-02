@@ -35,9 +35,42 @@ jobs:
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: '11.28.1'
+          version: 12
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      # The production build needs private benchmark bundles that fork PRs cannot fetch.
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build when a published entry is missing
+        run: |
+          if node <<'NODE'
+          const fs = require("fs");
+          const p = require("./package.json");
+          if (!(p.name && p.version) || !(p.scripts && p.scripts.build)) process.exit(1);
+          const paths = [];
+          const walk = (value) => {
+            if (typeof value === "string") paths.push(value);
+            else if (value && typeof value === "object") Object.values(value).forEach(walk);
+          };
+          for (const key of ["main", "module", "types", "typings"]) {
+            if (typeof p[key] === "string") paths.push(p[key]);
+          }
+          walk(p.exports);
+          walk(p.bin);
+          const missing = paths.some((entry) => {
+            if (!entry || entry.includes("*") || entry.startsWith("node:")) return false;
+            return !fs.existsSync(entry.replace(/^\.\//, ""));
+          });
+          process.exit(missing ? 0 : 1);
+          NODE
+          then
+            pnpm run build
+          fi
       - name: publint
-        run: pnpm dlx publint@0.3.25
+        run: |
+          if ! node -e "const p=require('./package.json'); process.exit(p.name ? 0 : 1)"; then
+            echo "publint skipped: package.json has no name, so this repository is not an npm package."
+            exit 0
+          fi
+          if ! node -e "const p=require('./package.json'); process.exit(p.version ? 0 : 1)"; then
+            pnpm dlx publint --pack false
+            exit $?
+          fi
+          pnpm dlx publint
